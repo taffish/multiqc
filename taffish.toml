@@ -1,0 +1,49 @@
+[package]
+name = "multiqc"
+kind = "tool"
+version = "1.35"
+release = 1
+license = "Apache-2.0"
+main = "src/main.taf"
+
+[repository]
+url = "https://github.com/taffish/multiqc"
+
+[command]
+name = "taf-multiqc"
+
+[runtime]
+pipe = true
+command_mode = true
+
+[meta]
+domain = "bio"
+categories = ["quality-control", "reports", "sequencing", "multi-tool-qc"]
+keywords = ["multiqc", "quality-control", "qc", "html-report", "fastqc", "custom-content", "sequencing", "ngs"]
+description = "Aggregate bioinformatics analysis results across many samples and tools into a single interactive HTML report."
+
+[container]
+image = "ghcr.io/taffish/multiqc:1.35-r1"
+dockerfile = "docker/Dockerfile"
+build_platforms = "linux/amd64,linux/arm64"
+
+[upstream]
+name = "MultiQC"
+type = "github"
+repo = "MultiQC/MultiQC"
+homepage = "https://seqera.io/multiqc/"
+release_url = "https://github.com/MultiQC/MultiQC/releases/tag/v1.35"
+downloads = "https://pypi.org/project/multiqc/1.35/; https://github.com/MultiQC/MultiQC/archive/refs/tags/v1.35.tar.gz"
+version = "1.35"
+license = "GPL-3.0-or-later"
+citation = "Ewels et al. 2016"
+doi = "10.1093/bioinformatics/btw354"
+pmid = "27312411"
+watch = "github-releases"
+strip_prefix = "v"
+
+[smoke]
+backend = "docker"
+timeout = 180
+exist = ["multiqc", "python", "python3"]
+test = ["test \"$(python -c 'import importlib.metadata; print(importlib.metadata.version(\"multiqc\"))')\" = '1.35'", "multiqc --version 2>&1 | grep -F '1.35' >/dev/null", "multiqc --help 2>&1 | grep -F 'Usage:' >/dev/null && multiqc --help 2>&1 | grep -F 'MultiQC' >/dev/null", "python -c 'import multiqc, plotly, pyarrow, polars, yaml, rich_click, pydantic'", "mkdir -p /tmp/taf-multiqc-custom && cd /tmp/taf-multiqc-custom && printf 'id: \"taf_custom_metrics\"\\nsection_name: \"TAFFISH Custom Metrics\"\\ndescription: \"Minimal custom content smoke test.\"\\nplot_type: \"bargraph\"\\npconfig:\\n  id: \"taf_custom_bargraph\"\\n  title: \"TAFFISH Custom Metrics\"\\n  ylab: \"Count\"\\ndata:\\n  sample_a:\\n    metric_a: 12\\n    metric_b: 4\\n  sample_b:\\n    metric_a: 8\\n    metric_b: 9\\n' > metrics_mqc.yaml && multiqc . --outdir out --data-format json --force --quiet && test -s out/multiqc_report.html && test -s out/multiqc_data/multiqc_data.json && grep -F 'TAFFISH Custom Metrics' out/multiqc_report.html >/dev/null && grep -F 'taf_custom_bargraph' out/multiqc_data/multiqc_data.json >/dev/null", "python -c 'import os, plotly.graph_objects as go; fig = go.Figure(data=[go.Bar(x=[\"sample\"], y=[1])]); fig.write_image(\"/tmp/taf-multiqc-kaleido.png\"); assert os.path.getsize(\"/tmp/taf-multiqc-kaleido.png\") > 0'"]
