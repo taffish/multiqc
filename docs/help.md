@@ -1,4 +1,4 @@
-taf-multiqc 1.35-r1
+taf-multiqc 1.35-r2
 
 TAFFISH wrapper for MultiQC, a report generator that aggregates recognised
 bioinformatics analysis logs and custom content across many samples into one
@@ -71,7 +71,7 @@ Notes:
     workflow for this app.
 
 Container:
-  image: ghcr.io/taffish/multiqc:1.35-r1
+  image: ghcr.io/taffish/multiqc:1.35-r2
   platforms: linux/amd64, linux/arm64
 
 Upstream:

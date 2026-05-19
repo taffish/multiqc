@@ -10,9 +10,9 @@ single interactive HTML report.
 | --- | --- |
 | name | `multiqc` |
 | command | `taf-multiqc` |
-| version | `1.35-r1` |
+| version | `1.35-r2` |
 | kind | `tool` |
-| container | `ghcr.io/taffish/multiqc:1.35-r1` |
+| container | `ghcr.io/taffish/multiqc:1.35-r2` |
 | upstream | MultiQC `v1.35` |
 | runtime version | Python package `multiqc==1.35` |
 
@@ -78,7 +78,7 @@ This is a normal TAFFISH tool app with command mode enabled. The default wrapper
 is intentionally thin:
 
 ```taf
-<taf-app:container:ghcr.io/taffish/multiqc:1.35-r1>
+<taf-app:container:ghcr.io/taffish/multiqc:1.35-r2>
 multiqc ::*ARGV*::
 ```
 

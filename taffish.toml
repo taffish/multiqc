@@ -2,7 +2,7 @@
 name = "multiqc"
 kind = "tool"
 version = "1.35"
-release = 1
+release = 2
 license = "Apache-2.0"
 main = "src/main.taf"
 
@@ -23,7 +23,7 @@ keywords = ["multiqc", "quality-control", "qc", "html-report", "fastqc", "custom
 description = "Aggregate bioinformatics analysis results across many samples and tools into a single interactive HTML report."
 
 [container]
-image = "ghcr.io/taffish/multiqc:1.35-r1"
+image = "ghcr.io/taffish/multiqc:1.35-r2"
 dockerfile = "docker/Dockerfile"
 build_platforms = "linux/amd64,linux/arm64"
 

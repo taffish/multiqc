@@ -1,0 +1,2 @@
+<taf-app:container:ghcr.io/taffish/multiqc:1.35-r2>
+multiqc ::*ARGV*::
