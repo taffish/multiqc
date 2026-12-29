@@ -1,31 +1,33 @@
-# taf-multiqc
+# MultiQC
 
-TAFFISH wrapper for [MultiQC](https://github.com/MultiQC/MultiQC), a tool for
-aggregating bioinformatics analysis results across many samples and tools into a
-single interactive HTML report.
+MultiQC combines analysis logs and results from multiple tools and samples into one interactive HTML report.
 
-## Package Identity
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-| Field | Value |
-| --- | --- |
-| name | `multiqc` |
-| command | `taf-multiqc` |
-| version | `1.35-r2` |
-| kind | `tool` |
-| container | `ghcr.io/taffish/multiqc:1.35-r2` |
-| upstream | MultiQC `v1.35` |
-| runtime version | Python package `multiqc==1.35` |
+**TAFFISH Tool** · `multiqc` · `1.35-r2` · [Upstream](https://seqera.io/multiqc/) · [TAFFISH Hub](https://taffish.github.io/en/apps/multiqc/1.35-r2/)
 
-## What This App Provides
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
-This app installs upstream MultiQC 1.35 from PyPI in a Debian-based Python
-runtime image. It includes the Python dependencies needed for normal HTML report
-generation and data export, including Plotly, Kaleido, Polars, PyArrow, Pillow,
-and YAML/config parsing libraries.
+## Installation
 
-The container does not bundle upstream analysis tools such as FastQC, STAR,
-Salmon, Samtools, aligners, or quantifiers. Run those tools separately, then
-point MultiQC at their output directories.
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
+
+```sh
+taf update
+taf install multiqc 1.35-r2
+```
+
+## Quick Start
+
+Run this in a writable directory containing logs or results from tools that MultiQC recognizes.
+
+```sh
+taf-multiqc-v1.35-r2 multiqc .
+```
+
+Open `multiqc_report.html` in a browser and inspect the extracted data in `multiqc_data/`.
 
 ## Usage
 
@@ -72,7 +74,7 @@ Because TAFFISH command mode treats a first non-option argument as an executable
 inside the container, do not use `taf-multiqc .` as the common scan-current-
 directory form. Use `taf-multiqc multiqc .` instead.
 
-## Command Mode
+### Command Mode
 
 This is a normal TAFFISH tool app with command mode enabled. The default wrapper
 is intentionally thin:
@@ -89,7 +91,17 @@ taf-multiqc python -c "import multiqc; print(multiqc.__version__)"
 taf-multiqc python -c "import plotly, pyarrow, polars"
 ```
 
-## Outputs
+### TAFFISH help
+
+```sh
+taf-multiqc-v1.35-r2 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/multiqc/1.35-r2/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+### Outputs
 
 By default, MultiQC writes:
 
@@ -100,7 +112,50 @@ Use `--outdir`, `--filename`, `--force`, `--data-format`, `--module`,
 `--exclude`, and `--config` to control ordinary MultiQC behavior. See upstream
 MultiQC documentation for the complete CLI and configuration reference.
 
-## Platform Notes
+## Technical Details
+
+Release: [v1.35-r2](https://github.com/taffish/multiqc/tree/v1.35-r2) · [Package manifest](https://github.com/taffish/multiqc/blob/ded4a842939b6a9074847820aa231bcc33ed8bc0/taffish.toml) · Image: `ghcr.io/taffish/multiqc:1.35-r2`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for [MultiQC](https://github.com/MultiQC/MultiQC), a tool for
+aggregating bioinformatics analysis results across many samples and tools into a
+single interactive HTML report.
+
+</details>
+
+<details>
+<summary>Package Identity</summary>
+
+| Field | Value |
+| --- | --- |
+| name | `multiqc` |
+| command | `taf-multiqc` |
+| version | `1.35-r2` |
+| kind | `tool` |
+| container | `ghcr.io/taffish/multiqc:1.35-r2` |
+| upstream | MultiQC `v1.35` |
+| runtime version | Python package `multiqc==1.35` |
+
+</details>
+
+<details>
+<summary>What This App Provides</summary>
+
+This app installs upstream MultiQC 1.35 from PyPI in a Debian-based Python
+runtime image. It includes the Python dependencies needed for normal HTML report
+generation and data export, including Plotly, Kaleido, Polars, PyArrow, Pillow,
+and YAML/config parsing libraries.
+
+The container does not bundle upstream analysis tools such as FastQC, STAR,
+Salmon, Samtools, aligners, or quantifiers. Run those tools separately, then
+point MultiQC at their output directories.
+
+</details>
+
+<details>
+<summary>Platform Notes</summary>
 
 The image is intended for native `linux/amd64` and `linux/arm64` builds. It
 uses Python 3.11 on Debian bookworm and installs `multiqc==1.35` from PyPI.
@@ -111,7 +166,10 @@ Kaleido deprecation warning during image export even though the smoke PNG export
 passes. PDF or LaTeX-heavy report export paths are not the main smoke-covered
 workflow for this app.
 
-## Smoke Coverage
+</details>
+
+<details>
+<summary>Smoke Coverage</summary>
 
 The app smoke metadata checks:
 
@@ -125,7 +183,15 @@ The app smoke metadata checks:
 These checks validate container packaging and basic report generation. They do
 not replace full scientific validation of every MultiQC parser module.
 
-## Upstream
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: GPL-3.0-or-later.
+
+### Upstream
 
 - Source: <https://github.com/MultiQC/MultiQC>
 - Documentation: <https://docs.seqera.io/multiqc>
@@ -133,3 +199,7 @@ not replace full scientific validation of every MultiQC parser module.
 - License: GPL-3.0-or-later
 - Citation: Ewels et al. 2016, doi: `10.1093/bioinformatics/btw354`, PMID:
   `27312411`
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
