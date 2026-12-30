@@ -8,6 +8,10 @@ MultiQC combines analysis logs and results from multiple tools and samples into 
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+MultiQC 1.35 provides `multiqc` to combine existing tool logs into an interactive HTML report and a data directory. Flat plot export is included. The programs that generate the input logs are separate.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
