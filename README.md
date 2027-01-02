@@ -8,7 +8,7 @@ MultiQC is developed by the [MultiQC project](https://seqera.io/multiqc/). [TAFF
 
 **TAFFISH Tool** · `multiqc` · `1.35-r2`
 
-📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/multiqc/1.35-r2/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/multiqc/1.35-r2/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/multiqc) and [GHCR](https://github.com/taffish/multiqc/pkgs/container/multiqc).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
