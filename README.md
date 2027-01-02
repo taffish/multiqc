@@ -2,9 +2,14 @@
 
 MultiQC combines analysis logs and results from multiple tools and samples into one interactive HTML report.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+MultiQC is developed by the [MultiQC project](https://seqera.io/multiqc/). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `multiqc` · `1.35-r2` · [Upstream](https://seqera.io/multiqc/) · [TAFFISH Hub](https://taffish.github.io/en/apps/multiqc/1.35-r2/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `multiqc` · `1.35-r2`
+
+📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/multiqc/1.35-r2/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/multiqc) and [GHCR](https://github.com/taffish/multiqc/pkgs/container/multiqc).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
